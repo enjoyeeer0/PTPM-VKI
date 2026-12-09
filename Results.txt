@@ -1,0 +1,105 @@
+﻿ЛР2. Треугольник
+
+test_changing_the_order_of_sides_keeps_the_result (test_triangle.TriangleTests.test_changing_the_order_of_sides_keeps_the_result) ... ok
+test_coordinates_are_three_integer_pairs (test_triangle.TriangleTests.test_coordinates_are_three_integer_pairs) ... ok
+test_decimal_comma_returns_parse_error (test_triangle.TriangleTests.test_decimal_comma_returns_parse_error) ... ok
+test_decimal_sides_are_parsed (test_triangle.TriangleTests.test_decimal_sides_are_parsed) ... ok
+test_degenerate_triangle_returns_numeric_error (test_triangle.TriangleTests.test_degenerate_triangle_returns_numeric_error) ... ok
+test_empty_string_returns_parse_error (test_triangle.TriangleTests.test_empty_string_returns_parse_error) ... ok
+test_equal_longer_sides_are_isosceles (test_triangle.TriangleTests.test_equal_longer_sides_are_isosceles) ... ok
+test_equal_shorter_sides_are_isosceles (test_triangle.TriangleTests.test_equal_shorter_sides_are_isosceles) ... ok
+test_equal_sides_are_equilateral (test_triangle.TriangleTests.test_equal_sides_are_equilateral) ... ok
+test_infinity_returns_numeric_error (test_triangle.TriangleTests.test_infinity_returns_numeric_error) ... ok
+test_large_sides_can_be_scaled (test_triangle.TriangleTests.test_large_sides_can_be_scaled) ... ok
+test_nan_returns_numeric_error (test_triangle.TriangleTests.test_nan_returns_numeric_error) ... ok
+test_negative_side_returns_numeric_error (test_triangle.TriangleTests.test_negative_side_returns_numeric_error) ... ok
+test_right_triangle_has_the_expected_coordinates (test_triangle.TriangleTests.test_right_triangle_has_the_expected_coordinates) ... ok
+test_scaled_vertices_stay_inside_the_field (test_triangle.TriangleTests.test_scaled_vertices_stay_inside_the_field) ... ok
+test_scientific_notation_is_accepted (test_triangle.TriangleTests.test_scientific_notation_is_accepted) ... ok
+test_side_longer_than_other_two_returns_numeric_error (test_triangle.TriangleTests.test_side_longer_than_other_two_returns_numeric_error) ... ok
+test_small_sides_can_be_scaled (test_triangle.TriangleTests.test_small_sides_can_be_scaled) ... ok
+test_surrounding_whitespace_is_accepted (test_triangle.TriangleTests.test_surrounding_whitespace_is_accepted) ... ok
+test_text_instead_of_side_returns_parse_error (test_triangle.TriangleTests.test_text_instead_of_side_returns_parse_error) ... ok
+test_thin_valid_triangle_has_a_vertex_above_its_base (test_triangle.TriangleTests.test_thin_valid_triangle_has_a_vertex_above_its_base) ... ok
+test_three_different_sides_are_scalene (test_triangle.TriangleTests.test_three_different_sides_are_scalene) ... ok
+test_zero_side_returns_numeric_error (test_triangle.TriangleTests.test_zero_side_returns_numeric_error) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.001s
+
+OK
+
+ЛР2. Оригинальный Delivery.py
+
+test_above_five_kg_use_medium_tariff (test_delivery.DeliveryTests.test_above_five_kg_use_medium_tariff) ... ok
+test_base_price_and_one_day_for_short_distance (test_delivery.DeliveryTests.test_base_price_and_one_day_for_short_distance) ... ok
+test_dangerous_package_has_a_surcharge (test_delivery.DeliveryTests.test_dangerous_package_has_a_surcharge) ... ok
+test_distance_above_maximum_is_rejected (test_delivery.DeliveryTests.test_distance_above_maximum_is_rejected) ... ok
+test_distance_below_minimum_is_rejected (test_delivery.DeliveryTests.test_distance_below_minimum_is_rejected) ... ok
+test_express_costs_more_than_regular_delivery (test_delivery.DeliveryTests.test_express_costs_more_than_regular_delivery) ... FAIL
+test_express_does_not_arrive_on_dispatch_date (test_delivery.DeliveryTests.test_express_does_not_arrive_on_dispatch_date) ... FAIL
+test_express_halves_duration_at_long_distance (test_delivery.DeliveryTests.test_express_halves_duration_at_long_distance) ... ok
+test_five_hundred_km_takes_one_day (test_delivery.DeliveryTests.test_five_hundred_km_takes_one_day) ... ok
+test_five_kg_use_base_tariff (test_delivery.DeliveryTests.test_five_kg_use_base_tariff) ... ok
+test_fragile_package_has_a_surcharge (test_delivery.DeliveryTests.test_fragile_package_has_a_surcharge) ... ok
+test_infinite_weight_is_rejected (test_delivery.DeliveryTests.test_infinite_weight_is_rejected) ... ok
+test_just_below_twenty_kg_use_medium_tariff (test_delivery.DeliveryTests.test_just_below_twenty_kg_use_medium_tariff) ... ok
+test_maximum_distance_is_accepted (test_delivery.DeliveryTests.test_maximum_distance_is_accepted) ... ok
+test_maximum_weight_is_accepted (test_delivery.DeliveryTests.test_maximum_weight_is_accepted) ... ok
+test_minimum_distance_is_accepted (test_delivery.DeliveryTests.test_minimum_distance_is_accepted) ... ok
+test_minimum_weight_is_accepted (test_delivery.DeliveryTests.test_minimum_weight_is_accepted) ... ok
+test_nan_weight_is_rejected (test_delivery.DeliveryTests.test_nan_weight_is_rejected) ... FAIL
+test_negative_weight_is_rejected (test_delivery.DeliveryTests.test_negative_weight_is_rejected) ... ok
+test_one_thousand_km_takes_two_days (test_delivery.DeliveryTests.test_one_thousand_km_takes_two_days) ... ok
+test_twenty_kg_use_heavy_tariff (test_delivery.DeliveryTests.test_twenty_kg_use_heavy_tariff) ... ok
+test_unknown_package_type_is_rejected (test_delivery.DeliveryTests.test_unknown_package_type_is_rejected) ... ok
+test_weight_above_maximum_is_rejected (test_delivery.DeliveryTests.test_weight_above_maximum_is_rejected) ... ok
+test_weight_below_minimum_is_rejected (test_delivery.DeliveryTests.test_weight_below_minimum_is_rejected) ... ok
+test_weight_surcharge_is_applied_before_package_fee (test_delivery.DeliveryTests.test_weight_surcharge_is_applied_before_package_fee) ... ok
+test_zero_weight_is_rejected (test_delivery.DeliveryTests.test_zero_weight_is_rejected) ... ok
+
+======================================================================
+FAIL: test_express_costs_more_than_regular_delivery (test_delivery.DeliveryTests.test_express_costs_more_than_regular_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_delivery.py", line 82, in test_express_costs_more_than_regular_delivery
+    self.assertGreater(express_cost, standard_cost)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5100 not greater than 10200
+
+======================================================================
+FAIL: test_express_does_not_arrive_on_dispatch_date (test_delivery.DeliveryTests.test_express_does_not_arrive_on_dispatch_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_delivery.py", line 85, in test_express_does_not_arrive_on_dispatch_date
+    self.assertEqual(calculate_delivery_cost(1, 100, "обычный", True)[1], "2026-09-04")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-09-03' != '2026-09-04'
+- 2026-09-03
+?          ^
++ 2026-09-04
+?          ^
+
+
+======================================================================
+FAIL: test_nan_weight_is_rejected (test_delivery.DeliveryTests.test_nan_weight_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_delivery.py", line 88, in test_nan_weight_is_rejected
+    self.assertEqual(calculate_delivery_cost(float("nan"), 100, "обычный"), INVALID)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (700, '2026-09-04') != (-1, '0000-00-00')
+
+First differing element 0:
+700
+-1
+
+- (700, '2026-09-04')
++ (-1, '0000-00-00')
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.002s
+
+FAILED (failures=3)
+
+После трёх исправлений на временной копии: 26 из 26 тестов прошли.
