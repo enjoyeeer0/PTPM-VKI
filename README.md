@@ -1,83 +1,51 @@
-# Лабораторная работа: Автоматизированное UI-тестирование веб-приложений с использованием Page Object Model
+# Лабораторная работа №6. UI-тесты Search Filter
 
-## 🎯 Цель работы
+Девять автоматизированных тестов проверяют страницу Search Filter на GlobalSQA с помощью Selenium WebDriver, `unittest` и паттерна Page Object Model. [Условие работы](https://github.com/Redsus228/PTPM-VKI/tree/Lab_6) · [Search Filter](https://www.globalsqa.com/angularJs-protractor/SearchFilter/)
 
-Изучить основы автоматизированного тестирования пользовательского интерфейса (UI), освоить паттерн проектирования Page Object Model (POM) и получить практические навыки работы с библиотекой Selenium WebDriver.
+## Запуск в Windows
 
-## 🛠 Технологический стек
+Распакуй архив и дважды щёлкни `Run_Lab_6.cmd`. Понадобятся Python 3.11 или новее, Google Chrome и доступ к GlobalSQA. Первый запуск лучше сделать заранее. Скрипт установит Selenium и запустит девять проверок.
 
-- **Язык программирования:** Python 3.X
-- **Автоматизация UI:** Selenium WebDriver
-- **Тестирование:** unittest (встроенная библиотека)
+Для запуска вручную из PowerShell открой папку `Lab_6` и введи команды.
 
-## 📋 Техническое задание
-
-Вам необходимо разработать проект автоматизированного UI-тестирования, демонстрирующий применение паттерна Page Object Model. Для реализации выберите **один** из предложенных веб-проектов:
-
-1. **Simple Calculator:** [https://www.globalsqa.com/angularJs-protractor/SimpleCalculator/](https://www.globalsqa.com/angularJs-protractor/SimpleCalculator/)
-2. **Search Filter:** [https://www.globalsqa.com/angularJs-protractor/SearchFilter/](https://www.globalsqa.com/angularJs-protractor/SearchFilter/)
-
-Проект должен состоять из следующих логических компонентов:
-
-### Модуль 1: Компоненты страниц (пакет `pages/`)
-
-Реализуйте классы страниц (Page Objects), которые инкапсулируют логику взаимодействия с интерфейсом выбранного веб-приложения.
-
-**Требования к Page Object:**
-- Класс должен хранить локаторы элементов (кнопок, полей ввода, выпадающих списков) в виде приватных или защищенных переменных (кортежей `By`).
-- Взаимодействие с элементами (ввод текста, клики, выбор опций) должно быть реализовано через понятные методы класса (например, `enter_first_number(num)`, `select_operation(op)`).
-- Прямое обращение к драйверу (`driver.find_element`) из кода тестов **категорически запрещено**. Все действия должны выполняться через методы Page Object.
-
-### Модуль 2: Автоматизированные тесты (пакет `tests/`)
-
-Создайте тестовые сценарии на базе `unittest.TestCase` для верификации бизнес-логики веб-приложения.
-
-**Требования к покрытиям:**
-- Количество тестов определяется исходя из полного функционала выбранного приложения.
-- Для **Simple Calculator**: тесты на все арифметические операции (`+`, `-`, `*`, `/`, `**`), граничные значения и обработку деления на ноль.
-- Для **Search Filter**: тесты на поиск по различным критериям (Payee, Account, Type), проверку сброса фильтров и обработку пустых результатов поиска.
-- Тесты должны быть независимыми: инициализация браузера происходит в `setUp()`, закрытие сессии — в `tearDown()`.
-
----
-
-## 📂 Структура проекта и настройка
-
-Рекомендуется использовать стандартную архитектуру папок для изоляции модулей и зависимостей:
-
-```text
-calculator_tests/
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── pages/
-│   ├── __init__.py
-│   └── calculator_page.py
-└── tests/
-    ├── __init__.py
-    └── test_calculator.py
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-### Быстрый запуск окружения
+По умолчанию Chrome запускается без видимого окна. Команда `Run_Lab_6.cmd show` запускает один сценарий с видимым браузером. Аналогичная команда для PowerShell приведена ниже.
 
-1. **Создайте и активируйте виртуальное окружение:**
-   ```bash
-   python -m venv venv
-   # Windows: venv\Scripts\activate
-   # Linux/macOS: source venv/bin/activate
-   ```
-2. **Установите зависимости:**
-   ```bash
-   pip install --upgrade pip
-   pip install selenium
-   pip freeze > requirements.txt
-   ```
-3. **Запустите тесты:**
-   ```bash
-   python -m unittest discover -s tests
-   ```
+```powershell
+$env:SHOW_BROWSER = '1'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v -k test_applies_account_and_payee_filters_together
+Remove-Item Env:SHOW_BROWSER
+```
 
-## 📚 Полезные ссылки
+Комплект для показа включает официальный ChromeDriver для Chrome `158.0.8127` на Windows 64-bit. Файл `Run_Lab_6.cmd` использует его при подходящей версии Chrome. Для другого Chrome Selenium пробует подобрать драйвер. Если автоматическая загрузка не удалась, скачай драйвер для установленной версии, распакуй `chromedriver.exe` рядом с `Run_Lab_6.cmd` и запусти скрипт снова. [Как подобрать версию ChromeDriver](https://developer.chrome.com/docs/chromedriver/downloads/version-selection)
 
-- [Документация Selenium WebDriver](https://www.selenium.dev/documentation/)
-- [Паттерн Page Object Model на Хабре](https://habr.com/ru/companies/otus/articles/888450/)
-- [Документация модуля unittest](https://docs.python.org/3/library/unittest.html)
+```powershell
+$env:CHROMEDRIVER = 'C:\Tools\chromedriver.exe'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+## Проверки
+
+| Сценарий | Ожидаемый результат |
+|---|---|
+| Открытие страницы | Видны все 5 операций. |
+| Payee содержит `internet` | Две операции `InternetBill`. |
+| Account = `Cash` | Три операции по наличному счёту. |
+| Type = `INCOME` | Только `Salary`. |
+| Type = `EXPENDITURE` | Четыре расходные операции. |
+| Expenditure Payees содержит `Power` | Только `PowerBill`. |
+| Account = `Bank Savings` и Payee содержит `Internet` | Одна операция `InternetBill` на 500. |
+| Поиск по неизвестному имени | Таблица без строк результатов. |
+| Сброс всех фильтров | Возвращаются все 5 операций. |
+
+### Что объяснить на защите
+
+1. `pages/search_filter_page.py` — объект страницы. Локаторы полей и строк таблицы хранятся внутри класса. Имена вроде `select_account` описывают действия пользователя.
+2. `tests/test_search_filter.py` — сценарии. Тесты вызывают методы объекта страницы, затем сравнивают строки таблицы с ожидаемыми данными.
+3. `setUp` открывает новый Chrome и ждёт загрузки таблицы. `tearDown` закрывает браузер после каждого теста. Если страница не загрузилась при открытии, браузер закрывается сразу.
+4. Вручную на странице можно ввести `Internet`, выбрать `Bank Savings` и показать одну строку на 500. Затем очистить поле и выбрать `All Accounts`, чтобы вернуть таблицу целиком.
